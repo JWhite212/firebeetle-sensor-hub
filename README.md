@@ -11,8 +11,8 @@ publishing to Home Assistant via MQTT auto-discovery with a local 128×32 OLED d
 │                                                 │
 │  ┌──────────┐  ┌──────────┐  ┌──────────────┐  │
 │  │ DHT22    │  │ DHT11 ×2 │  │ BH1750 (I2C) │  │
-│  │ GPIO 14  │  │ GPIO 27  │  │ 0x23         │  │
-│  │          │  │ GPIO 26  │  │              │  │
+│  │ GPIO 13  │  │ GPIO 14  │  │ 0x23         │  │
+│  │          │  │ GPIO 0   │  │              │  │
 │  └────┬─────┘  └────┬─────┘  └──────┬───────┘  │
 │       │              │               │          │
 │  ┌────┴──────────────┴───────────────┴───────┐  │
@@ -64,8 +64,8 @@ Firebeetle ESP32-E Pinout (relevant pins):
               │              │
      3V3  ── │ 3V3     VIN  │ ── 5V (USB power)
      GND  ── │ GND     GND  │ ── GND
-              │ D7/G27  D2   │
-              │ D6/G14  D3/G26│
+              │ D7/G13  D2   │
+              │ D6/G14  D3/G0│
               │ D5/G25  D4   │
               │ SDA/G21 D9   │
               │ SCL/G22 D10  │
@@ -77,9 +77,9 @@ Firebeetle ESP32-E Pinout (relevant pins):
 |----------------|------|---------|-------|
 | **SDA** | GPIO 21 | BH1750 SDA, OLED SDA | Shared I2C data bus |
 | **SCL** | GPIO 22 | BH1750 SCL, OLED SCL | Shared I2C clock bus |
-| **D6** | GPIO 14 | DHT22 DATA | + 4.7kΩ pull-up to 3V3 |
-| **D7** | GPIO 27 | DHT11-A DATA | + 4.7kΩ pull-up to 3V3 |
-| **D3** | GPIO 26 | DHT11-B DATA | + 4.7kΩ pull-up to 3V3 |
+| **D7** | GPIO 13 | DHT22 DATA | + 4.7kΩ pull-up to 3V3 |
+| **D6** | GPIO 14 | DHT11-A DATA | + 4.7kΩ pull-up to 3V3 |
+| **D3** | GPIO 0 | DHT11-B DATA | + 4.7kΩ pull-up to 3V3 |
 | **3V3** | — | BH1750 VCC, OLED VCC, DHT22 VCC, DHT11-A VCC, DHT11-B VCC | All sensors run at 3.3V |
 | **GND** | — | ALL sensor GND pins | Common ground rail |
 
